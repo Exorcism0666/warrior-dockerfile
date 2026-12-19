@@ -13,19 +13,9 @@ jobs:
             docker run -d --name archiveteam \
               --label=com.centurylinklabs.watchtower.enable=true \
               --restart=unless-stopped \
-              atdr.meo.ws/archiveteam/navertv-grab \
+              atdr.meo.ws/archiveteam/kocw-grab \
               --concurrent 20 Exorcism
-            docker run -d --name archiveteam1 \
-              --label=com.centurylinklabs.watchtower.enable=true \
-              --restart=unless-stopped \
-              atdr.meo.ws/archiveteam/weebly-grab \
-              --concurrent 1 Exorcism
-            docker run -d --name archiveteam2 \
-              --label=com.centurylinklabs.watchtower.enable=true \
-              --restart=unless-stopped \
-              atdr.meo.ws/archiveteam/zapytajonet-grab \
-              --concurrent 1 Exorcism
-            docker logs --tail 0 -f archiveteam && docker logs --tail 0 -f archiveteam1 && docker logs --tail 0 -f archiveteam2
+            docker logs --tail 0 -f archiveteam
 
 workflows:
   archive-workflow:
