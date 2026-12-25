@@ -15,8 +15,12 @@ jobs:
               --restart=unless-stopped \
               atdr.meo.ws/archiveteam/kocw-grab \
               --concurrent 20 Exorcism
-            docker logs --tail 0 -f archiveteam
-
+            docker run -d --name archiveteam1 \
+              --label=com.centurylinklabs.watchtower.enable=true \
+              --restart=unless-stopped \
+              atdr.meo.ws/archiveteam/drarkivet-grab \
+              --concurrent 20 Exorcism
+            docker logs --tail 0 -f archiveteam1 && docker logs --tail 0 -f archiveteam
 workflows:
   archive-workflow:
     jobs:
